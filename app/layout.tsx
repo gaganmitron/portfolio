@@ -8,9 +8,12 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', displ
 const title = 'Gagan Kumar KS | Software, AI & security engineer';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://gagan-8li.pages.dev'),
+  alternates: { canonical: '/' },
   title,
   description: 'Software, AI and security engineering by Gagan Kumar KS, a Computer Science undergraduate in Bengaluru.',
-  openGraph: { title, description: 'I build systems that hold up.', type: 'website' },
+  openGraph: { title, description: 'I build systems that hold up.', type: 'website', url: '/' },
+  twitter: { card: 'summary_large_image' },
   // Site is already dark; stops the Dark Reader extension rewriting the DOM (and causing hydration mismatches).
   other: { 'darkreader-lock': 'true' }
 };
