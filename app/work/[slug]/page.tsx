@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
+import ProjectArt from '@/components/project-art';
 import { projects } from '@/components/projects';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -43,7 +44,7 @@ export default async function ProjectPage({ params }: Props) {
           <p>{project.text}</p>
           <ul className="service-tags">{project.stack.map(item => <li key={item}>{item}</li>)}</ul>
         </div>
-        <div className={`case-art art-${project.art}`} aria-hidden="true"><div className="tile-art" /></div>
+        <div className="case-art"><ProjectArt name={project.art} /></div>
         <div className="case-content">
           <section><h2>Problem</h2><p>{project.problem}</p></section>
           <section><h2>Technical approach</h2><p>{project.approach}</p></section>

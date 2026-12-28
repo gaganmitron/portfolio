@@ -3,6 +3,7 @@ import Decrypt from './decrypt';
 import Lattice from './lattice';
 import Terminal from './terminal';
 import Tilt from './tilt';
+import ProjectArt from './project-art';
 import ProjectInquiry from './project-inquiry';
 import { projects } from './projects';
 
@@ -80,8 +81,8 @@ export default function Portfolio() {
           </div>
           <div className="bento">
             {projects.map(p => (
-              <article key={p.slug} className={`tile art-${p.art}`}>
-                <div className="tile-art" aria-hidden="true" />
+              <article key={p.slug} className="tile">
+                <ProjectArt name={p.art} />
                 <div className="tile-body">
                   <p className="mono-label">{p.kind}</p>
                   <h3>{p.title}</h3>

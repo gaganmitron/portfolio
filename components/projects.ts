@@ -1,6 +1,8 @@
+import type { ArtName } from './project-art';
+
 export type Project = {
   slug: string;
-  art: string;
+  art: ArtName;
   kind: string;
   title: string;
   text: string;
