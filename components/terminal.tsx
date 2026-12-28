@@ -5,24 +5,28 @@ import { useEffect, useRef, useState } from 'react';
 type Line = { kind: 'in' | 'out'; text: string };
 type Links = { email: string; github: string; linkedin: string };
 
-const HINTS = ['whoami', 'projects', 'research', 'stack', 'contact', 'sudo hire-me'];
+const HINTS = ['whoami', 'services', 'projects', 'experience', 'research', 'stack', 'availability', 'contact', 'sudo hire-me'];
 
 function respond(cmd: string, l: Links): string[] | 'clear' {
   switch (cmd) {
     case 'help': return ['Commands: ' + [...HINTS, 'ls', 'clear'].join(', ')];
-    case 'whoami': return ['Gagan Kumar KS', 'CS undergrad at Presidency University, Bengaluru (2023-2027).', 'Software, applied AI and security. Currently deep in post-quantum crypto.'];
+    case 'whoami': return ['Gagan Kumar KS', 'CS undergrad at Presidency University, Bengaluru (2023-2027).', 'Software, AI, automation, cybersecurity and embedded systems.'];
+    case 'services': return ['Software engineering', 'AI & automation', 'Authorized cybersecurity assessments', 'Embedded systems & IoT'];
+    case 'experience': return ['Mitron Technologies and Innovations', 'Yelahanka, Bengaluru, India'];
+    case 'availability': return ['Available for freelance projects and technical collaborations.', 'Based in Bengaluru, working with clients worldwide.'];
     case 'projects': return [
-      '[research]  Post-quantum sessions for edge devices',
       '[client]    Geospatial evidence & traceability',
       '[ai]        Multimodal video intelligence  ->  github.com/gaganmitron/aikyam-auto-editor',
-      '[design]    Textile pattern preservation'
+      '[design]    Textile pattern preservation',
+      '[research]  Post-quantum sessions for edge devices'
     ];
     case 'research': return ['* Post-quantum cryptography    [active]', '* AI for real-world systems    [ongoing]', '* Security at the edge         [exploring]'];
     case 'stack': return ['TypeScript Python Java Kotlin PHP', 'React Laravel PostgreSQL Redis Linux', 'Whisper CV LLM-agents Tamarin ProVerif'];
     case 'contact': return [`email     ${l.email}`, `github    ${l.github}`, `linkedin  ${l.linkedin}`];
-    case 'sudo hire-me': return ['[sudo] password for recruiter: ********', 'Access granted. Opening your mail client...'];
+    case 'hire-me':
+    case 'sudo hire-me': return ['Opening the project inquiry section.'];
     case 'sudo': return ['usage: sudo hire-me'];
-    case 'ls': return ['about.txt  projects/  research/  secrets.enc'];
+    case 'ls': return ['about.txt  services/  projects/  research/  secrets.enc'];
     case 'cat secrets.enc': return ['Nice try. This one is post-quantum encrypted.'];
     case 'clear': return 'clear';
     case '': return [];
@@ -42,7 +46,10 @@ export default function Terminal(links: Links) {
     const out = respond(cmd, links);
     if (out === 'clear') return setLines([]);
     setLines(prev => [...prev, { kind: 'in', text: raw }, ...out.map(text => ({ kind: 'out' as const, text }))]);
-    if (cmd === 'sudo hire-me') setTimeout(() => { window.location.href = `mailto:${links.email}?subject=Let's work together`; }, 900);
+    if (cmd === 'sudo hire-me' || cmd === 'hire-me') {
+      document.getElementById('contact')?.scrollIntoView();
+      document.getElementById('inquiry-name')?.focus({ preventScroll: true });
+    }
   }
 
   return (
